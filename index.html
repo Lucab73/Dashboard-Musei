@@ -4042,9 +4042,30 @@ function ensureBiglietteriaLoaded() {
                         });
                     });
 
-                    biglietteriaData = parsed;
+                    // Limita l'ultima data selezionabile alla fine dell'ultimo mese disponibile per Torre dell'Orologio
+                    const rawMaxD = maxD;
+                    let torreMaxD = '';
+                    parsed.forEach(r => {
+                        if (r.Museo === "Torre dell'Orologio" && (!torreMaxD || r.Giorno > torreMaxD)) {
+                            torreMaxD = r.Giorno;
+                        }
+                    });
+
+                    let effectiveMaxD = rawMaxD;
+                    if (torreMaxD) {
+                        const [ty, tm] = torreMaxD.split('-').map(Number);
+                        const lastDayNum = new Date(ty, tm, 0).getDate();
+                        const torreMonthEnd = `${ty}-${String(tm).padStart(2, '0')}-${String(lastDayNum).padStart(2, '0')}`;
+                        if (torreMonthEnd < effectiveMaxD) {
+                            effectiveMaxD = torreMonthEnd;
+                        }
+                    }
+
+                    biglietteriaData = effectiveMaxD < rawMaxD
+                        ? parsed.filter(r => r.Giorno <= effectiveMaxD)
+                        : parsed;
                     biglietteriaMinDate = minD;
-                    biglietteriaMaxDate = maxD;
+                    biglietteriaMaxDate = effectiveMaxD;
                     biglietteriaLoaded = true;
                     biglietteriaLoading = false;
 
@@ -4054,7 +4075,10 @@ function ensureBiglietteriaLoaded() {
                         return;
                     }
 
-                    statusEl.textContent = `✅ Dati biglietteria caricati: ${biglietteriaData.length.toLocaleString('it-IT')} rilevazioni (${formatDateIt(minD)} → ${formatDateIt(maxD)})`;
+                    const heldBackNote = effectiveMaxD < rawMaxD
+                        ? ` (dati fino al ${formatDateIt(rawMaxD)} esclusi in attesa di Torre dell'Orologio)`
+                        : '';
+                    statusEl.textContent = `✅ Dati biglietteria caricati: ${biglietteriaData.length.toLocaleString('it-IT')} rilevazioni (${formatDateIt(minD)} → ${formatDateIt(effectiveMaxD)})${heldBackNote}`;
                     document.getElementById('biglietteriaMainArea').style.display = 'block';
 
                     initBiglietteriaControls();
@@ -4161,6 +4185,8 @@ function applyBiglietteriaPreset(preset) {
 function onTickDateChange() {
     const startEl = document.getElementById('tickDateStart');
     const endEl = document.getElementById('tickDateEnd');
+    if (biglietteriaMaxDate && startEl.value > biglietteriaMaxDate) startEl.value = biglietteriaMaxDate;
+    if (biglietteriaMaxDate && endEl.value > biglietteriaMaxDate) endEl.value = biglietteriaMaxDate;
     endEl.min = startEl.value || biglietteriaMinDate;
     if (endEl.value < startEl.value) {
         endEl.value = startEl.value;
@@ -4889,6 +4915,8 @@ function renderTickMuseumTable(filtered, selectedMuseoFilter) {
 function onTickCompAChange() {
     const startAEl = document.getElementById('tickCompAStart');
     const endAEl = document.getElementById('tickCompAEnd');
+    if (biglietteriaMaxDate && startAEl.value > biglietteriaMaxDate) startAEl.value = biglietteriaMaxDate;
+    if (biglietteriaMaxDate && endAEl.value > biglietteriaMaxDate) endAEl.value = biglietteriaMaxDate;
     endAEl.min = startAEl.value || biglietteriaMinDate;
     if (endAEl.value < startAEl.value) endAEl.value = startAEl.value;
 
@@ -4915,6 +4943,8 @@ function onTickCompAChange() {
 function onTickCompBChange() {
     const startBEl = document.getElementById('tickCompBStart');
     const endBEl = document.getElementById('tickCompBEnd');
+    if (biglietteriaMaxDate && startBEl.value > biglietteriaMaxDate) startBEl.value = biglietteriaMaxDate;
+    if (biglietteriaMaxDate && endBEl.value > biglietteriaMaxDate) endBEl.value = biglietteriaMaxDate;
     endBEl.min = startBEl.value || biglietteriaMinDate;
     if (endBEl.value < startBEl.value) endBEl.value = startBEl.value;
     tickCompSyncWarning = '';
