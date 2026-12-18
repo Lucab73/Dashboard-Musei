@@ -7,7 +7,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0/dist/chartjs-plugin-datalabels.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script> 
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <style>
         * {
             margin: 0;
@@ -277,6 +277,42 @@
     transform: translateY(-1px);
     box-shadow: 0 5px 14px rgba(22, 163, 74, 0.35);
     filter: brightness(1.06);
+}
+
+.partial-months-bar {
+    margin-top: 14px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    color: white;
+}
+.partial-months-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 0.96rem;
+    cursor: pointer;
+    user-select: none;
+}
+.partial-months-toggle input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #f59e0b;
+    cursor: pointer;
+}
+.partial-months-chip {
+    background: rgba(255, 255, 255, 0.22);
+    padding: 4px 11px;
+    border-radius: 14px;
+    font-size: 0.88rem;
+    font-weight: 600;
 }
 
 .type-pill {
@@ -572,8 +608,8 @@
     border-left-color: #e02424;
 }
        
-        /* === INIZIO BLOCCO STILI TAB AGGIORNATO === */
-        .tab-buttons {
+/* === STILI TAB === */
+.tab-buttons {
     display: flex;
     justify-content: flex-start;
     align-items: flex-end;
@@ -664,138 +700,136 @@
     box-shadow: 0 5px 14px rgba(74, 63, 165, 0.4);
 }
                 
-        .tab-content {
-            padding: 30px;
-            border: 2px solid #e0e0e0;
-            border-top: none;
-            border-radius: 0 0 15px 15px;
-            background-color: white;
-        }
-        /* === FINE BLOCCO STILI TAB AGGIORNATO === */
+.tab-content {
+    padding: 30px;
+    border: 2px solid #e0e0e0;
+    border-top: none;
+    border-radius: 0 0 15px 15px;
+    background-color: white;
+}
 
-        /* === STILI MODALE GUIDA ALL'UTILIZZO === */
-        .help-modal-overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(15, 23, 42, 0.62);
-            backdrop-filter: blur(3px);
-            z-index: 9999;
-            padding: 20px;
-            overflow-y: auto;
-            align-items: flex-start;
-            justify-content: center;
-        }
-        .help-modal-overlay.open {
-            display: flex;
-        }
-        .help-modal {
-            background: white;
-            width: 100%;
-            max-width: 900px;
-            margin: 24px auto;
-            border-radius: 20px;
-            box-shadow: 0 25px 60px rgba(0,0,0,0.3);
-            overflow: hidden;
-            animation: helpFadeIn 0.2s ease;
-        }
-        @keyframes helpFadeIn {
-            from { opacity: 0; transform: translateY(-12px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .help-modal-header {
-            background: linear-gradient(135deg, #4a3fa5 0%, #667eea 100%);
-            color: white;
-            padding: 20px 26px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-        }
-        .help-modal-header h3 {
-            font-size: 1.55rem;
-            font-weight: 800;
-        }
-        .help-modal-close {
-            background: rgba(255,255,255,0.2);
-            color: white;
-            border: none;
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
-            font-size: 1.3rem;
-            font-weight: bold;
-            cursor: pointer;
-            transition: background 0.2s ease;
-        }
-        .help-modal-close:hover {
-            background: rgba(255,255,255,0.35);
-        }
-        .help-nav-bar {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            padding: 14px 24px;
-            background: #f1f5f9;
-            border-bottom: 1px solid #e2e8f0;
-        }
-        .help-nav-pill {
-            border: 1px solid #cbd5e1;
-            background: white;
-            color: #334155;
-            padding: 7px 14px;
-            border-radius: 20px;
-            font-size: 0.94rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.18s ease;
-        }
-        .help-nav-pill:hover {
-            background: #e0e7ff;
-            border-color: #667eea;
-            color: #4a3fa5;
-        }
-        .help-nav-pill.active {
-            background: #4a3fa5;
-            border-color: #4a3fa5;
-            color: white;
-        }
-        .help-modal-body {
-            padding: 24px 28px;
-            max-height: 70vh;
-            overflow-y: auto;
-            color: #1e293b;
-            line-height: 1.65;
-            font-size: 1.02rem;
-        }
-        .help-section {
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-left: 5px solid #667eea;
-            border-radius: 12px;
-            padding: 18px 20px;
-            margin-bottom: 18px;
-        }
-        .help-section h4 {
-            font-size: 1.25rem;
-            color: #3730a3;
-            margin-bottom: 10px;
-        }
-        .help-section ul {
-            padding-left: 20px;
-        }
-        .help-section li {
-            margin-bottom: 8px;
-        }
-        .help-tip {
-            background: #eef2ff;
-            border-radius: 10px;
-            padding: 10px 14px;
-            margin-top: 10px;
-            font-size: 0.96rem;
-            color: #312e81;
-        }
-        /* === FINE STILI MODALE GUIDA === */
+/* === STILI MODALE GUIDA ALL'UTILIZZO === */
+.help-modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.62);
+    backdrop-filter: blur(3px);
+    z-index: 9999;
+    padding: 20px;
+    overflow-y: auto;
+    align-items: flex-start;
+    justify-content: center;
+}
+.help-modal-overlay.open {
+    display: flex;
+}
+.help-modal {
+    background: white;
+    width: 100%;
+    max-width: 900px;
+    margin: 24px auto;
+    border-radius: 20px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+    overflow: hidden;
+    animation: helpFadeIn 0.2s ease;
+}
+@keyframes helpFadeIn {
+    from { opacity: 0; transform: translateY(-12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.help-modal-header {
+    background: linear-gradient(135deg, #4a3fa5 0%, #667eea 100%);
+    color: white;
+    padding: 20px 26px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+.help-modal-header h3 {
+    font-size: 1.55rem;
+    font-weight: 800;
+}
+.help-modal-close {
+    background: rgba(255,255,255,0.2);
+    color: white;
+    border: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    font-size: 1.3rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+.help-modal-close:hover {
+    background: rgba(255,255,255,0.35);
+}
+.help-nav-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 14px 24px;
+    background: #f1f5f9;
+    border-bottom: 1px solid #e2e8f0;
+}
+.help-nav-pill {
+    border: 1px solid #cbd5e1;
+    background: white;
+    color: #334155;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 0.94rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+.help-nav-pill:hover {
+    background: #e0e7ff;
+    border-color: #667eea;
+    color: #4a3fa5;
+}
+.help-nav-pill.active {
+    background: #4a3fa5;
+    border-color: #4a3fa5;
+    color: white;
+}
+.help-modal-body {
+    padding: 24px 28px;
+    max-height: 70vh;
+    overflow-y: auto;
+    color: #1e293b;
+    line-height: 1.65;
+    font-size: 1.02rem;
+}
+.help-section {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 5px solid #667eea;
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 18px;
+}
+.help-section h4 {
+    font-size: 1.25rem;
+    color: #3730a3;
+    margin-bottom: 10px;
+}
+.help-section ul {
+    padding-left: 20px;
+}
+.help-section li {
+    margin-bottom: 8px;
+}
+.help-tip {
+    background: #eef2ff;
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-top: 10px;
+    font-size: 0.96rem;
+    color: #312e81;
+}
 
         .kpi-container {
             display: flex;
@@ -893,7 +927,7 @@
             background: white;
         }
 
-        /* === STILI NUOVO TAB CONFRONTI === */
+        /* === STILI TAB CONFRONTI === */
         .comparison-controls-wrapper {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             border-radius: 15px;
@@ -1013,7 +1047,6 @@
             border-left: 5px solid #3498db;
             box-shadow: 0 3px 10px rgba(52, 152, 219, 0.15);
         }
-        /* === FINE STILI NUOVO TAB CONFRONTI === */
         
         .chart-container {
             background: linear-gradient(135deg, rgba(236, 240, 241, 0.8) 0%, rgba(195, 207, 226, 0.8) 100%);
@@ -1120,7 +1153,6 @@
             font-size: 1.4rem;
         }
 
-        /* === CONTRASTI DINAMICI TRA SEZIONI === */
 .chart-container:nth-of-type(odd) {
   background: linear-gradient(135deg, #ffffff 0%, #f0f4ff 100%) !important;
 }
@@ -1128,7 +1160,6 @@
   background: linear-gradient(135deg, #eef2f7 0%, #dbe9ff 100%) !important;
 }
 
-/* === ANIMAZIONI === */
 .fade-in {
   opacity: 0;
   transform: translateY(20px);
@@ -1139,7 +1170,6 @@
   transform: translateY(0);
 }
 
-/* === INDICATORE CARICAMENTO ANIMATO === */
 #status.loading::after {
   content: ' ⏳';
   animation: dots 1s steps(3, end) infinite;
@@ -1210,7 +1240,7 @@
                         <li><strong>Scelta di due periodi flessibili:</strong> puoi impostare <em>Periodo A</em> e <em>Periodo B</em> scegliendo mese e anno di inizio e fine, anche a cavallo tra due anni (ad esempio dicembre–gennaio). I pulsanti rapidi in alto impostano subito i periodi più comuni.</li>
                         <li><strong>Allineamento automatico:</strong> appena modifichi il <em>Periodo A</em>, il <em>Periodo B</em> si imposta in automatico sullo stesso intervallo dell'anno precedente. Se mancano i dati dell'anno prima o se selezioni due durate diverse (es. 2 mesi contro 3 mesi), compare un avviso chiaro sopra la tabella.</li>
                         <li><strong>Scelta della metrica e delle mostre:</strong> oltre al totale dei visitatori, puoi confrontare solo i bolognesi, il resto d'Italia, gli stranieri o la <em>% di stranieri</em>. Di default il confronto riguarda le sole <em>Collezioni permanenti</em> (così si confrontano gli stessi musei da un anno all'altro).</li>
-                        <li><strong>Esportazione in Excel:</strong> il pulsante <em>"📥 Scarica Excel"</em> sopra la tabella esporta in <code>.xlsx</code> il confronto completo tra i due periodi (valori, differenza <code>Δ</code> e variazione <code>Δ%</code>).</li>  
+                        <li><strong>Esportazione in Excel:</strong> il pulsante <em>"📥 Scarica Excel"</em> sopra la tabella esporta in <code>.xlsx</code> il confronto completo tra i due periodi (valori, differenza <code>Δ</code> e variazione <code>Δ%</code>).</li>
                     </ul>
                     <div class="help-tip">
                         💡 <strong>Nota sulle mostre nei confronti:</strong> quando includi le mostre, quelle presenti solo l'anno scorso mostrano <strong>-100%</strong>. Questo valore <strong>non</strong> falsa la percentuale del <em>Totale Generale</em>: il totale è calcolato sulla somma complessiva degli ingressi dell'uno e dell'altro periodo, non come media delle singole percentuali.
@@ -1229,14 +1259,16 @@
                     </div>
                 </div>
 
-                <div class="help-section" data-help-id="Biglietteria">
+               <div class="help-section" data-help-id="Biglietteria">
                     <h4>🎟️ Scheda Biglietteria &amp; Orari</h4>
                     <ul>
                         <li><strong>Filtri al singolo giorno:</strong> puoi scegliere qualsiasi intervallo di date esatte, selezionare un singolo museo, isolare i soli giorni feriali o il fine settimana e filtrare per tipologia di biglietto (compresa la voce <em>Paganti</em> che somma Intero e Ridotto).</li>
-                        <li><strong>Collezioni Comunali, Torre dell'Orologio e Palazzo d'Accursio:</strong> nelle tabelle compare la voce <em>Collezioni Comunali (Complessivo)</em> seguita dalle righe rientrate <em>"di cui Sede museale"</em>, <em>"di cui Torre dell'Orologio"</em> e <em>"di cui Palazzo d'Accursio"</em>. Il <em>Totale Generale</em> in fondo conta ogni voce una sola volta senza doppi conteggi.</li>
+                        <li><strong>Collezioni Comunali, Torre dell'Orologio e Palazzo d'Accursio:</strong> nelle tabelle compare la voce <em>Collezioni Comunali (Complessivo)</em> seguita dalle righe rientrate <em>"di cui Sede museale"</em>, <em>"di cui Torre dell'Orologio"</em> e <em>"di cui Palazzo d'Accursio"</em>. Il <em>Totale Generale</em> in fondo conta ogni voce una sola volta senza doppi conteggi (eventuali biglietti Torre venduti in sede vengono automaticamente inclusi in Torre e scorporati dalla Sede museale).</li>
+                        <li><strong>Aggiornamento sfalsato di Torre dell'Orologio:</strong> se i dati di Torre dell'Orologio e Palazzo d'Accursio sono fermi a un mese precedente rispetto agli altri musei, la vista su <em>Tutti</em> (e il <em>Confronto tra Date Esatte</em> in fondo) si ferma di default all'ultimo mese completo per tutti, così i totali generali e i confronti anno su anno restano omogenei.</li>
+                        <li><strong>Come vedere i mesi più recenti degli altri musei:</strong> selezionando un singolo museo aggiornato dal menu <em>Museo</em> (es. Archeologico, MAMbo, Casa Morandi, ecc.), le date dei grafici e del riepilogo principale si sbloccano <strong>in automatico</strong> fino all'ultima data disponibile. Per estendere le date anche sulla vista <em>Tutti</em> e sulla tabella <em>Confronto tra Date Esatte</em> in fondo (che mostra sempre tutti i musei insieme), attiva invece la spunta <strong><em>"🔓 Mostra anche i mesi successivi a Torre dell'Orologio"</em></strong>: comparirà un avviso giallo che segnala quali totali di Torre/Collezioni sono parziali.</li>
                         <li><strong>Mappa di calore e dati senza fascia oraria:</strong> la modalità predefinita <em>"Media per apertura"</em> evita che un mese con 5 domeniche sembri più affollato di uno con 4. Gli ingressi di Torre dell'Orologio e Palazzo d'Accursio (rilevati solo su base giornaliera) compaiono nella colonna <em>"Senza ora"</em> della mappa di calore e sono esclusi dal profilo orario (08:00–19:00) per non alterare le ore di picco.</li>
-                        <li><strong>Confronto tra date esatte:</strong> in fondo alla pagina puoi confrontare direttamente due intervalli precisi (ad esempio <em>23 settembre – 23 novembre</em> di un anno contro lo stesso periodo dell'anno precedente).</li>
-                        <li><strong>Esportazione in Excel:</strong> sia la <em>Mappa di Calore</em>, sia il <em>Riepilogo Biglietteria per Museo</em>, sia il <em>Confronto tra Date Esatte</em> hanno il pulsante <em>"📥 Scarica Excel"</em> per scaricare in <code>.xlsx</code> i dati calcolati in base a date, museo, giorni e tipologia di biglietto scelti.</li>   
+                        <li><strong>Confronto tra date esatte:</strong> in fondo alla pagina puoi confrontare direttamente due intervalli precisi su tutti i musei (ad esempio <em>23 settembre – 23 novembre</em> di un anno contro lo stesso periodo dell'anno precedente), indipendentemente dai filtri in alto (salvo la spunta per i mesi successivi a Torre dell'Orologio).</li>
+                        <li><strong>Esportazione in Excel:</strong> sia la <em>Mappa di Calore</em>, sia il <em>Riepilogo Biglietteria per Museo</em>, sia il <em>Confronto tra Date Esatte</em> hanno il pulsante <em>"📥 Scarica Excel"</em> per scaricare in <code>.xlsx</code> i dati calcolati in base ai filtri selezionati.</li>
                     </ul>
                 </div>
             </div>
@@ -1547,7 +1579,7 @@
     </div>
 </div>
 
-    <!-- === NUOVO TAB 4: BIGLIETTERIA & ORARI === -->
+    <!-- === TAB 4: BIGLIETTERIA & ORARI === -->
     <div id="Biglietteria" class="tab-content" style="display:none;">
         <div class="header">
             <h2>🎟️ Biglietteria, Giorni & Fasce Orarie</h2>
@@ -1578,7 +1610,7 @@
                     </div>
                     <div class="control-group">
                         <label for="tickMuseoSelect">🏛️ Museo</label>
-                        <select id="tickMuseoSelect" onchange="updateBiglietteriaDashboard()">
+                        <select id="tickMuseoSelect" onchange="onTickMuseoChange()">
                             <option value="Tutti">Tutti</option>
                         </select>
                     </div>
@@ -1602,7 +1634,17 @@
                         </select>
                     </div>
                 </div>
+
+                <div id="tickPartialMonthsBar" class="partial-months-bar" style="display:none;">
+                    <label class="partial-months-toggle" for="tickPartialIncludeCheck">
+                        <input type="checkbox" id="tickPartialIncludeCheck" onchange="onTickPartialToggle()">
+                        <span id="tickPartialMonthsLabel">🔓 Mostra anche i mesi successivi a Torre dell'Orologio</span>
+                    </label>
+                    <span id="tickPartialMonthsHint" class="partial-months-chip"></span>
+                </div>
             </div>
+
+            <div id="tickPartialWarning" class="comparison-alert warning" style="display:none;"></div>
 
             <!-- 4 CARD KPI -->
             <div class="kpi-container">
@@ -1672,7 +1714,8 @@
             <div id="tickMuseumTableContainer"></div>
 
             <!-- CONFRONTO TRA DATE ESATTE (PERIODO A vs PERIODO B) -->
-            <div class="table-header-bar" style="margin-bottom: 18px;">
+            <div class="chart-container" style="margin-top: 30px;">
+                <div class="table-header-bar" style="margin-bottom: 18px;">
                     <h3 class="table-title">🆚 Confronto tra Date Esatte (es. 23 sett – 23 nov)</h3>
                     <button type="button" class="excel-export-btn" onclick="exportTableToExcel('tickComparison')">📥 Scarica Excel</button>
                 </div>
@@ -1737,7 +1780,7 @@
             </div>
         </div>
     </div>
-    
+
     <script>
 
         // --- FUNZIONI MODALE GUIDA ALL'UTILIZZO ---
@@ -1870,7 +1913,6 @@
             }
         }
 
-
         // --- VARIABILI GLOBALI ---
         let rawData = [];
         let altriDati = [];
@@ -1890,11 +1932,16 @@
         const urlBiglietteria = 'https://raw.githubusercontent.com/Lucab73/Dashboard-Musei/main/Biglietteria.csv';
         const COLLEZIONI_COMPLESSIVO_VALUE = '__COLLEZIONI_COMPLESSIVO__';
         const COLLEZIONI_SUB_MUSEUMS = ['Collezioni Comunali', "Torre dell'Orologio", "Palazzo d'Accursio"];
+        const TORRE_DA_SEDE_RAW = "Torre dell'Orologio (da Sede)";
         let biglietteriaData = [];
         let biglietteriaLoaded = false;
         let biglietteriaLoading = false;
         let biglietteriaMinDate = '';
         let biglietteriaMaxDate = '';
+        let biglietteriaRawMaxDate = '';
+        let biglietteriaTorreMaxDate = '';
+        let hasTorreLag = false;
+        let prevTickActiveMax = '';
         let tickHeatmapMode = 'avg'; // 'avg' | 'total'
         let tickTrendMode = 'daily'; // 'daily' | 'weekday'
         let tickTableSort = { key: 'Totale', dir: 'desc' };
@@ -1940,7 +1987,6 @@
 
             const ws = XLSX.utils.aoa_to_sheet(aoa);
 
-            // Applica formati numerici reali (interi, decimali, percentuali, delta)
             if (payload.colFormats) {
                 const range = XLSX.utils.decode_range(ws['!ref']);
                 for (let r = headerOffset + 1; r <= range.e.r; r++) {
@@ -1955,7 +2001,6 @@
                 }
             }
 
-            // Calcola automaticamente la larghezza delle colonne (ignorando le righe titolo in cima)
             const numCols = Math.max(...payload.aoa.map(r => r.length), 1);
             const colWidths = [];
             for (let c = 0; c < numCols; c++) {
@@ -2177,10 +2222,14 @@ Chart.register(externalLabelsMainChartPlugin);
                          complete: function (results) {
                             rawData = results.data;
                             rawData.forEach(row => {
-                                 const stranieri = Object.keys(areaLabels).reduce((sum, col) => sum + (parseInt(row[col]) || 0), 0);
+                                if (row.Mese) {
+                                    const m = String(row.Mese).trim();
+                                    row.Mese = m.charAt(0).toUpperCase() + m.slice(1).toLowerCase();
+                                }
+                                const stranieri = Object.keys(areaLabels).reduce((sum, col) => sum + (parseInt(row[col]) || 0), 0);
                                 row.Stranieri = stranieri;
                             });
-                             console.log("Dati principali caricati con successo.");
+                            console.log("Dati principali caricati con successo.");
 
                             document.getElementById('status').textContent = '📥 Caricamento dati geografici...';
                             fetch(urlAltriDati)
@@ -2208,7 +2257,10 @@ Chart.register(externalLabelsMainChartPlugin);
                                                 const cleanedRow = {};
                                                 for (let key in row) {
                                                     let value = row[key];
-                                                    if (typeof value === 'string' && /^\d{1,3}(\.\d{3})*$/.test(value)) {
+                                                    if (key === 'Mese' && typeof value === 'string' && value.trim()) {
+                                                        const m = value.trim();
+                                                        cleanedRow[key] = m.charAt(0).toUpperCase() + m.slice(1).toLowerCase();
+                                                    } else if (typeof value === 'string' && /^\d{1,3}(\.\d{3})*$/.test(value)) {
                                                         cleanedRow[key] = parseInt(value.replace(/\./g, ''), 10);
                                                     } else {
                                                         cleanedRow[key] = value;
@@ -2864,7 +2916,8 @@ function updateAnnualComparison() {
         ? museo
         : (tipo === 'SoloMusei' ? 'Tutti i Musei' : tipo === 'SoloMostre' ? 'Tutte le Mostre' : 'Musei + Mostre');
 
-    // Prepara payload Excel per il tab Confronti
+    const totRow = buildComparisonRowObj('Totale Generale', totBucketA, totBucketB, metrica);
+
     const excelHeadersConfronti = isPercent
         ? [firstColTitle, `${shortA} (A)`, `${shortB} (B)`, 'Δ (p.p.)']
         : [firstColTitle, `${shortA} (A)`, `${shortB} (B)`, 'Δ', 'Δ%'];
@@ -2873,8 +2926,6 @@ function updateAnnualComparison() {
         ? [r.label, r.base !== null ? r.base / 100 : null, r.comp !== null ? r.comp / 100 : null, r.diff !== null ? Number(r.diff.toFixed(1)) : null]
         : [r.label, r.base, r.comp, r.diff, r.perc !== null ? r.perc / 100 : null]
     );
-
-    const totRow = buildComparisonRowObj('Totale Generale', totBucketA, totBucketB, metrica);
     excelRowsConfronti.push(isPercent
         ? [totRow.label, totRow.base !== null ? totRow.base / 100 : null, totRow.comp !== null ? totRow.comp / 100 : null, totRow.diff !== null ? Number(totRow.diff.toFixed(1)) : null]
         : [totRow.label, totRow.base, totRow.comp, totRow.diff, totRow.perc !== null ? totRow.perc / 100 : null]
@@ -3328,8 +3379,8 @@ function updateMeseGeoDropdown() {
     const prevEnd = endSel.value;
 
     const datiAnno = altriDati.filter(r => String(r.Anno) === String(annoSelezionato));
-    const mesiPresenti = [...new Set(datiAnno.map(r => r.Mese))].filter(m => m);
-    const mesiOrdinati = MESI_ORDINE_CONFRONTI.filter(m => mesiPresenti.includes(m));
+    const mesiPresentiNorm = new Set(datiAnno.map(r => String(r.Mese || '').trim().toLowerCase()));
+    const mesiOrdinati = MESI_ORDINE_CONFRONTI.filter(m => mesiPresentiNorm.has(m.toLowerCase()));
 
     startSel.innerHTML = '';
     endSel.innerHTML = '';
@@ -3831,7 +3882,6 @@ function clearGeoSearch() {
     document.getElementById('geoSearchInput').value = '';
     onGeoSearchInput();
 }
-
 // === FUNZIONI PER IL TAB BIGLIETTERIA & ORARI (LAZY LOADING + HEATMAP + DATE ESATTE + COLLEZIONI/TORRE/ACCURSIO) ===
 
 const GIORNI_SETTIMANA_IT = ['Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato', 'Domenica'];
@@ -3871,8 +3921,6 @@ function daysBetweenInclusive(startIso, endIso) {
     const d2 = new Date(endIso + 'T00:00:00');
     return Math.round((d2 - d1) / (1000 * 60 * 60 * 24)) + 1;
 }
-
-const TORRE_DA_SEDE_RAW = "Torre dell'Orologio (da Sede)";
 
 function ensureBiglietteriaLoaded() {
     if (biglietteriaLoaded || biglietteriaLoading) return;
@@ -4042,7 +4090,8 @@ function ensureBiglietteriaLoaded() {
                         });
                     });
 
-                    // Limita l'ultima data selezionabile alla fine dell'ultimo mese disponibile per Torre dell'Orologio
+                    // Calcola l'ultimo giorno del mese più recente disponibile per Torre dell'Orologio,
+                    // mantenendo comunque tutti i dati in memoria per lo sblocco sui singoli musei
                     const rawMaxD = maxD;
                     let torreMaxD = '';
                     parsed.forEach(r => {
@@ -4051,21 +4100,22 @@ function ensureBiglietteriaLoaded() {
                         }
                     });
 
-                    let effectiveMaxD = rawMaxD;
+                    let torreMonthEnd = rawMaxD;
                     if (torreMaxD) {
                         const [ty, tm] = torreMaxD.split('-').map(Number);
                         const lastDayNum = new Date(ty, tm, 0).getDate();
-                        const torreMonthEnd = `${ty}-${String(tm).padStart(2, '0')}-${String(lastDayNum).padStart(2, '0')}`;
-                        if (torreMonthEnd < effectiveMaxD) {
-                            effectiveMaxD = torreMonthEnd;
+                        const candidate = `${ty}-${String(tm).padStart(2, '0')}-${String(lastDayNum).padStart(2, '0')}`;
+                        if (candidate < torreMonthEnd) {
+                            torreMonthEnd = candidate;
                         }
                     }
 
-                    biglietteriaData = effectiveMaxD < rawMaxD
-                        ? parsed.filter(r => r.Giorno <= effectiveMaxD)
-                        : parsed;
+                    biglietteriaData = parsed;
                     biglietteriaMinDate = minD;
-                    biglietteriaMaxDate = effectiveMaxD;
+                    biglietteriaRawMaxDate = rawMaxD;
+                    biglietteriaTorreMaxDate = torreMonthEnd;
+                    hasTorreLag = Boolean(rawMaxD && torreMonthEnd && torreMonthEnd < rawMaxD);
+                    biglietteriaMaxDate = hasTorreLag ? torreMonthEnd : rawMaxD;
                     biglietteriaLoaded = true;
                     biglietteriaLoading = false;
 
@@ -4075,10 +4125,10 @@ function ensureBiglietteriaLoaded() {
                         return;
                     }
 
-                    const heldBackNote = effectiveMaxD < rawMaxD
-                        ? ` (dati fino al ${formatDateIt(rawMaxD)} esclusi in attesa di Torre dell'Orologio)`
+                    const lagNote = hasTorreLag
+                        ? ` • Torre dell'Orologio / Palazzo d'Accursio aggiornati al ${formatDateIt(torreMonthEnd)}`
                         : '';
-                    statusEl.textContent = `✅ Dati biglietteria caricati: ${biglietteriaData.length.toLocaleString('it-IT')} rilevazioni (${formatDateIt(minD)} → ${formatDateIt(effectiveMaxD)})${heldBackNote}`;
+                    statusEl.textContent = `✅ Dati biglietteria caricati: ${biglietteriaData.length.toLocaleString('it-IT')} rilevazioni (${formatDateIt(minD)} → ${formatDateIt(rawMaxD)})${lagNote}`;
                     document.getElementById('biglietteriaMainArea').style.display = 'block';
 
                     initBiglietteriaControls();
@@ -4097,6 +4147,132 @@ function ensureBiglietteriaLoaded() {
         });
 }
 
+function isMuseoTorreDependent(museoVal) {
+    return (
+        museoVal === 'Tutti' ||
+        museoVal === COLLEZIONI_COMPLESSIVO_VALUE ||
+        museoVal === "Torre dell'Orologio" ||
+        museoVal === "Palazzo d'Accursio"
+    );
+}
+
+function getActiveBiglietteriaMaxDate() {
+    if (!hasTorreLag) return biglietteriaRawMaxDate;
+    const museo = document.getElementById('tickMuseoSelect').value;
+    const includePartial = document.getElementById('tickPartialIncludeCheck')?.checked || false;
+    if (!isMuseoTorreDependent(museo) || includePartial) {
+        return biglietteriaRawMaxDate;
+    }
+    return biglietteriaTorreMaxDate;
+}
+
+function getCompBiglietteriaMaxDate() {
+    if (!hasTorreLag) return biglietteriaRawMaxDate;
+    const includePartial = document.getElementById('tickPartialIncludeCheck')?.checked || false;
+    return includePartial ? biglietteriaRawMaxDate : biglietteriaTorreMaxDate;
+}
+
+function updatePartialMonthsUI() {
+    const bar = document.getElementById('tickPartialMonthsBar');
+    if (!bar) return;
+    if (!hasTorreLag) {
+        bar.style.display = 'none';
+        return;
+    }
+
+    bar.style.display = 'flex';
+    const museo = document.getElementById('tickMuseoSelect').value;
+    const includePartial = document.getElementById('tickPartialIncludeCheck').checked;
+    const labelEl = document.getElementById('tickPartialMonthsLabel');
+    const hintEl = document.getElementById('tickPartialMonthsHint');
+
+    labelEl.textContent = `🔓 Mostra anche i mesi successivi a Torre dell'Orologio (fino al ${formatDateIt(biglietteriaRawMaxDate)})`;
+
+    if (!isMuseoTorreDependent(museo)) {
+        hintEl.textContent = `✨ Per questo museo le date sono già sbloccate fino al ${formatDateIt(biglietteriaRawMaxDate)}`;
+    } else if (includePartial) {
+        hintEl.textContent = `⚠️ Mesi parziali inclusi (Torre ferma al ${formatDateIt(biglietteriaTorreMaxDate)})`;
+    } else {
+        hintEl.textContent = `🛡️ Limite sicuro al ${formatDateIt(biglietteriaTorreMaxDate)} (Torre completa)`;
+    }
+}
+
+function updatePartialWarningBanner() {
+    const warnEl = document.getElementById('tickPartialWarning');
+    if (!warnEl) return;
+    if (!hasTorreLag) {
+        warnEl.style.display = 'none';
+        return;
+    }
+
+    const end = document.getElementById('tickDateEnd').value;
+    const museo = document.getElementById('tickMuseoSelect').value;
+
+    if (!end || end <= biglietteriaTorreMaxDate) {
+        warnEl.style.display = 'none';
+        return;
+    }
+
+    if (museo === 'Collezioni Comunali') {
+        warnEl.style.display = 'flex';
+        warnEl.innerHTML = `<div>⚠️ <strong>Nota:</strong> per i giorni successivi al <strong>${formatDateIt(biglietteriaTorreMaxDate)}</strong> non è ancora disponibile il file della Torre dell'Orologio, quindi sugli ingressi di <em>Collezioni Comunali (solo sede)</em> non è ancora applicato lo scorporo degli eventuali biglietti Torre venduti in sede.</div>`;
+    } else if (isMuseoTorreDependent(museo)) {
+        warnEl.style.display = 'flex';
+        warnEl.innerHTML = `<div>⚠️ <strong>Dati parziali dopo il ${formatDateIt(biglietteriaTorreMaxDate)}:</strong> <em>Torre dell'Orologio</em> e <em>Palazzo d'Accursio</em> non sono ancora aggiornati oltre tale data. Nei mesi successivi i totali di <em>Collezioni Comunali (Complessivo)</em> e del <em>Totale Generale</em> sono parziali (e senza scorporo Torre da Sede).</div>`;
+    } else {
+        warnEl.style.display = 'none';
+    }
+}
+
+function syncMainDateBoundsOnScopeChange() {
+    const newMax = getActiveBiglietteriaMaxDate();
+    biglietteriaMaxDate = newMax;
+
+    const startEl = document.getElementById('tickDateStart');
+    const endEl = document.getElementById('tickDateEnd');
+    startEl.max = newMax;
+    endEl.max = newMax;
+
+    if (prevTickActiveMax && newMax > prevTickActiveMax && endEl.value === prevTickActiveMax) {
+        endEl.value = newMax;
+    } else if (newMax < prevTickActiveMax) {
+        if (startEl.value > newMax) startEl.value = newMax;
+        if (endEl.value > newMax) endEl.value = newMax;
+        if (endEl.value < startEl.value) endEl.value = startEl.value;
+    }
+
+    endEl.min = startEl.value || biglietteriaMinDate;
+    prevTickActiveMax = newMax;
+    updatePartialMonthsUI();
+}
+
+function onTickMuseoChange() {
+    syncMainDateBoundsOnScopeChange();
+    updateBiglietteriaDashboard();
+}
+
+function onTickPartialToggle() {
+    syncMainDateBoundsOnScopeChange();
+    updateBiglietteriaDashboard();
+
+    const compMax = getCompBiglietteriaMaxDate();
+    const sAEl = document.getElementById('tickCompAStart');
+    const eAEl = document.getElementById('tickCompAEnd');
+    const sBEl = document.getElementById('tickCompBStart');
+    const eBEl = document.getElementById('tickCompBEnd');
+
+    [sAEl, eAEl, sBEl, eBEl].forEach(el => { el.max = compMax; });
+
+    const checked = document.getElementById('tickPartialIncludeCheck').checked;
+    if (checked && eAEl.value === biglietteriaTorreMaxDate) {
+        eAEl.value = compMax;
+    } else if (!checked) {
+        if (sAEl.value > compMax) sAEl.value = compMax;
+        if (eAEl.value > compMax) eAEl.value = compMax;
+    }
+    onTickCompAChange();
+}
+
 function initBiglietteriaControls() {
     const museiSet = new Set(biglietteriaData.map(r => r.Museo));
     const hasTorreOAccursio = museiSet.has("Torre dell'Orologio") || museiSet.has("Palazzo d'Accursio");
@@ -4110,7 +4286,6 @@ function initBiglietteriaControls() {
             .filter(m => !COLLEZIONI_SUB_MUSEUMS.includes(m))
             .sort((a, b) => a.localeCompare(b, 'it'));
 
-        // Ordine alfabetico con il gruppo Collezioni Comunali inserito al posto giusto
         let insertedCollezioni = false;
         const insertCollezioniGroup = () => {
             if (insertedCollezioni) return;
@@ -4142,15 +4317,29 @@ function initBiglietteriaControls() {
             });
     }
 
-    ['tickDateStart', 'tickDateEnd', 'tickCompAStart', 'tickCompAEnd', 'tickCompBStart', 'tickCompBEnd'].forEach(id => {
+    const partialCheck = document.getElementById('tickPartialIncludeCheck');
+    if (partialCheck) partialCheck.checked = false;
+
+    const activeMax = getActiveBiglietteriaMaxDate();
+    const compMax = getCompBiglietteriaMaxDate();
+    biglietteriaMaxDate = activeMax;
+    prevTickActiveMax = activeMax;
+
+    ['tickDateStart', 'tickDateEnd'].forEach(id => {
         const el = document.getElementById(id);
         el.min = biglietteriaMinDate;
-        el.max = biglietteriaMaxDate;
+        el.max = activeMax;
+    });
+    ['tickCompAStart', 'tickCompAEnd', 'tickCompBStart', 'tickCompBEnd'].forEach(id => {
+        const el = document.getElementById(id);
+        el.min = biglietteriaMinDate;
+        el.max = compMax;
     });
 
+    updatePartialMonthsUI();
     applyBiglietteriaPreset('latestYear');
 
-    const defaultAEnd = biglietteriaMaxDate;
+    const defaultAEnd = compMax;
     const defaultAStart = `${defaultAEnd.slice(0, 7)}-01` >= biglietteriaMinDate
         ? `${defaultAEnd.slice(0, 7)}-01`
         : biglietteriaMinDate;
@@ -4160,9 +4349,9 @@ function initBiglietteriaControls() {
 }
 
 function applyBiglietteriaPreset(preset) {
-    if (!biglietteriaMaxDate) return;
+    const end = getActiveBiglietteriaMaxDate();
+    if (!end) return;
     let start = biglietteriaMinDate;
-    const end = biglietteriaMaxDate;
 
     if (preset === 'latestYear') {
         const latestYearStart = `${end.slice(0, 4)}-01-01`;
@@ -4183,10 +4372,11 @@ function applyBiglietteriaPreset(preset) {
 }
 
 function onTickDateChange() {
+    const activeMax = getActiveBiglietteriaMaxDate();
     const startEl = document.getElementById('tickDateStart');
     const endEl = document.getElementById('tickDateEnd');
-    if (biglietteriaMaxDate && startEl.value > biglietteriaMaxDate) startEl.value = biglietteriaMaxDate;
-    if (biglietteriaMaxDate && endEl.value > biglietteriaMaxDate) endEl.value = biglietteriaMaxDate;
+    if (activeMax && startEl.value > activeMax) startEl.value = activeMax;
+    if (activeMax && endEl.value > activeMax) endEl.value = activeMax;
     endEl.min = startEl.value || biglietteriaMinDate;
     if (endEl.value < startEl.value) {
         endEl.value = startEl.value;
@@ -4246,6 +4436,8 @@ function getMuseoScopeDisplayName(museoVal) {
 
 function updateBiglietteriaDashboard() {
     if (!biglietteriaLoaded) return;
+    updatePartialWarningBanner();
+
     const filtered = getFilteredBiglietteriaRows();
     const ticketKey = document.getElementById('tickTicketTypeSelect').value;
     const museo = document.getElementById('tickMuseoSelect').value;
@@ -4810,7 +5002,6 @@ function renderTickMuseumTable(filtered, selectedMuseoFilter) {
         ? '<span class="sort-indicator">⇅</span>'
         : `<span class="sort-indicator">${tickTableSort.dir === 'desc' ? '▼' : '▲'}</span>`;
 
-    // Totale Generale calcolato ESCLUSIVAMENTE sui musei reali originali (mai doppio conteggio)
     const tot = Object.values(byMuseum).reduce((acc, m) => {
         acc.Intero += m.Intero;
         acc.Ridotto += m.Ridotto;
@@ -4825,6 +5016,8 @@ function renderTickMuseumTable(filtered, selectedMuseoFilter) {
     const end = document.getElementById('tickDateEnd').value;
     const museoTxt = getMuseoScopeDisplayName(selectedMuseoFilter);
     const dayTypeTxt = document.getElementById('tickDayTypeSelect').selectedOptions[0]?.textContent || '';
+    const hasPartialTorreRange = hasTorreLag && end > biglietteriaTorreMaxDate;
+    const partialNoteTxt = hasPartialTorreRange ? ` (Torre/Accursio al ${formatDateIt(biglietteriaTorreMaxDate)})` : '';
 
     const excelHeaders = ['Museo', 'Giorni apertura', 'Intero', 'Ridotto', 'Omaggio', 'Card Cultura', 'Totale', 'Media / giorno'];
     const excelRows = [];
@@ -4840,7 +5033,7 @@ function renderTickMuseumTable(filtered, selectedMuseoFilter) {
 
     window.excelExportCache.tickMuseum = {
         title: `Riepilogo Biglietteria per Museo`,
-        subtitle: `Periodo: ${formatDateIt(start)} – ${formatDateIt(end)} | Filtro Museo: ${museoTxt} | Giorni: ${dayTypeTxt}`,
+        subtitle: `Periodo: ${formatDateIt(start)} – ${formatDateIt(end)} | Filtro Museo: ${museoTxt} | Giorni: ${dayTypeTxt}${partialNoteTxt}`,
         sheetName: 'Biglietteria Musei',
         fileName: `Biglietteria_Riepilogo_${start}_${end}`,
         aoa: [excelHeaders, ...excelRows],
@@ -4869,8 +5062,11 @@ function renderTickMuseumTable(filtered, selectedMuseoFilter) {
 
     topLevelRows.forEach(r => {
         const rowClass = r.isParentGroup ? ' class="parent-group-row"' : '';
+        const partialBadge = (r.isParentGroup && hasPartialTorreRange)
+            ? ` <small style="color:#b45309; font-weight:600;">(Torre/Accursio al ${formatDateIt(biglietteriaTorreMaxDate)})</small>`
+            : '';
         html += `<tr${rowClass}>
-            <td>${r.Museo}</td>
+            <td>${r.Museo}${partialBadge}</td>
             <td class="numeric-cell">${r.Giorni}</td>
             <td class="numeric-cell">${r.Intero.toLocaleString('it-IT')}</td>
             <td class="numeric-cell">${r.Ridotto.toLocaleString('it-IT')}</td>
@@ -4913,17 +5109,18 @@ function renderTickMuseumTable(filtered, selectedMuseoFilter) {
 // === CONFRONTO TRA DATE ESATTE IN BIGLIETTERIA ===
 
 function onTickCompAChange() {
+    const compMax = getCompBiglietteriaMaxDate();
     const startAEl = document.getElementById('tickCompAStart');
     const endAEl = document.getElementById('tickCompAEnd');
-    if (biglietteriaMaxDate && startAEl.value > biglietteriaMaxDate) startAEl.value = biglietteriaMaxDate;
-    if (biglietteriaMaxDate && endAEl.value > biglietteriaMaxDate) endAEl.value = biglietteriaMaxDate;
+    if (compMax && startAEl.value > compMax) startAEl.value = compMax;
+    if (compMax && endAEl.value > compMax) endAEl.value = compMax;
     endAEl.min = startAEl.value || biglietteriaMinDate;
     if (endAEl.value < startAEl.value) endAEl.value = startAEl.value;
 
     const targetBStart = shiftIsoDateByYears(startAEl.value, -1);
     const targetBEnd = shiftIsoDateByYears(endAEl.value, -1);
 
-    if (targetBStart >= biglietteriaMinDate && targetBEnd <= biglietteriaMaxDate) {
+    if (targetBStart >= biglietteriaMinDate && targetBEnd <= compMax) {
         document.getElementById('tickCompBStart').value = targetBStart;
         document.getElementById('tickCompBEnd').value = targetBEnd;
         document.getElementById('tickCompBEnd').min = targetBStart;
@@ -4941,10 +5138,11 @@ function onTickCompAChange() {
 }
 
 function onTickCompBChange() {
+    const compMax = getCompBiglietteriaMaxDate();
     const startBEl = document.getElementById('tickCompBStart');
     const endBEl = document.getElementById('tickCompBEnd');
-    if (biglietteriaMaxDate && startBEl.value > biglietteriaMaxDate) startBEl.value = biglietteriaMaxDate;
-    if (biglietteriaMaxDate && endBEl.value > biglietteriaMaxDate) endBEl.value = biglietteriaMaxDate;
+    if (compMax && startBEl.value > compMax) startBEl.value = compMax;
+    if (compMax && endBEl.value > compMax) endBEl.value = compMax;
     endBEl.min = startBEl.value || biglietteriaMinDate;
     if (endBEl.value < startBEl.value) endBEl.value = startBEl.value;
     tickCompSyncWarning = '';
@@ -4968,6 +5166,10 @@ function updateBiglietteriaDateComparison() {
     const alertEl = document.getElementById('tickCompAlert');
     const alerts = [];
     if (tickCompSyncWarning) alerts.push(tickCompSyncWarning);
+    const hasPartialComp = hasTorreLag && (eA > biglietteriaTorreMaxDate || eB > biglietteriaTorreMaxDate);
+    if (hasPartialComp) {
+        alerts.push(`⚠️ Attenzione: <em>Torre dell'Orologio</em> e <em>Palazzo d'Accursio</em> sono aggiornati solo fino al <strong>${formatDateIt(biglietteriaTorreMaxDate)}</strong>. Nei mesi successivi i totali di <em>Collezioni Comunali (Complessivo)</em> e del <em>Totale Generale</em> risultano parziali (e senza scorporo Torre da Sede).`);
+    }
     if (daysA !== daysB) {
         alerts.push(`⚠️ Attenzione: stai confrontando un intervallo di <strong>${daysA} giorni</strong> (${formatDateIt(sA)} – ${formatDateIt(eA)}) con uno di <strong>${daysB} giorni</strong> (${formatDateIt(sB)} – ${formatDateIt(eB)}).`);
     } else if (sA === sB && eA === eB) {
@@ -4975,7 +5177,7 @@ function updateBiglietteriaDateComparison() {
     }
 
     if (alerts.length > 0) {
-        alertEl.className = (tickCompSyncWarning || daysA !== daysB) ? 'comparison-alert warning' : 'comparison-alert info';
+        alertEl.className = (tickCompSyncWarning || daysA !== daysB || hasPartialComp) ? 'comparison-alert warning' : 'comparison-alert info';
         alertEl.innerHTML = `<div>${alerts.join('<br>')}</div>`;
     } else {
         alertEl.className = 'comparison-alert';
@@ -5094,8 +5296,11 @@ function updateBiglietteriaDateComparison() {
         const pClass = r.perc === null ? '' : (r.perc >= 0 ? 'percentage-cell positive' : 'percentage-cell negative');
         const pText = r.perc === null ? '—' : `${r.perc > 0 ? '▲ +' : r.perc < 0 ? '▼ ' : ''}${r.perc.toFixed(1)}%`;
         const rowClass = r.isParentGroup ? ' class="parent-group-row"' : '';
+        const partialBadge = (r.isParentGroup && hasPartialComp)
+            ? ` <small style="color:#b45309; font-weight:600;">(Torre/Accursio al ${formatDateIt(biglietteriaTorreMaxDate)})</small>`
+            : '';
         html += `<tr${rowClass}>
-            <td>${r.nome}</td>
+            <td>${r.nome}${partialBadge}</td>
             <td class="numeric-cell">${r.a.toLocaleString('it-IT')}</td>
             <td class="numeric-cell">${r.b.toLocaleString('it-IT')}</td>
             <td class="numeric-cell">${(r.diff >= 0 ? '+' : '') + r.diff.toLocaleString('it-IT')}</td>
@@ -5130,7 +5335,9 @@ function updateBiglietteriaDateComparison() {
         <td class="${totPClass}">${totPText}</td>
         <td class="numeric-cell">${totAvgA.toFixed(1).replace('.', ',')} vs ${totAvgB.toFixed(1).replace('.', ',')}</td>
     </tr></tbody></table>`;
+
     const ticketTxt = document.getElementById('tickCompTicketSelect').selectedOptions[0]?.textContent || ticketKey;
+    const compPartialNote = hasPartialComp ? ` | Nota: Torre/Accursio al ${formatDateIt(biglietteriaTorreMaxDate)}` : '';
     const excelHeadersComp = [
         'Museo',
         `Periodo A (${formatDateIt(sA)}–${formatDateIt(eA)})`,
@@ -5153,12 +5360,13 @@ function updateBiglietteriaDateComparison() {
 
     window.excelExportCache.tickComparison = {
         title: `Confronto Biglietteria tra Date Esatte (${ticketTxt})`,
-        subtitle: `Periodo A: ${formatDateIt(sA)} – ${formatDateIt(eA)} vs Periodo B: ${formatDateIt(sB)} – ${formatDateIt(eB)}`,
+        subtitle: `Periodo A: ${formatDateIt(sA)} – ${formatDateIt(eA)} vs Periodo B: ${formatDateIt(sB)} – ${formatDateIt(eB)}${compPartialNote}`,
         sheetName: 'Confronto Date',
         fileName: `Biglietteria_Confronto_${sA}_${eA}_vs_${sB}_${eB}`,
         aoa: [excelHeadersComp, ...excelRowsComp],
         colFormats: { 1: '#,##0', 2: '#,##0', 3: '+#,##0;-#,##0;0', 4: '+0.0%;-0.0%;0.0%', 5: '#,##0.0', 6: '#,##0.0' }
     };
+
     document.getElementById('tickCompTableContainer').innerHTML = html;
 }
 
@@ -5639,7 +5847,6 @@ function updateTable() {
     r.PercTotale / 100
   ]);
   const rowFormatsPan = {};
-  const totRowIdx = excelRowsPan.length;
   excelRowsPan.push(['', 'Totale Generale', ...aree.map(c => totColonna[c]), totColonna.Totale, totColonna.Totale > 0 ? 1 : 0]);
   const pctRowIdx = excelRowsPan.length;
   excelRowsPan.push([
